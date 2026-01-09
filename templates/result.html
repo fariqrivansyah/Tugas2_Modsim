@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Perhitungan Antrian M/M/2</title>
+
+    <!-- MathJax -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        h2, h3 {
+            text-align: center;
+        }
+        .section {
+            margin-top: 25px;
+        }
+        .box {
+            border: 1px solid #000;
+            padding: 15px;
+            margin-top: 10px;
+        }
+        .result {
+            font-weight: bold;
+        }
+        hr {
+            margin: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Hasil Perhitungan Sistem Antrian M/M/2</h2>
+
+<div class="section">
+    <h3>Data Input</h3>
+    <div class="box">
+        <p>Waktu antar kedatangan pelanggan = {{ arrival_time }} menit</p>
+        <p>Waktu pelayanan per pelayan = {{ service_time }} menit</p>
+    </div>
+</div>
+
+<hr>
+
+<div class="section">
+    <h3>1. Laju Kedatangan (λ)</h3>
+    <div class="box">
+        <p><i>Rumus:</i></p>
+        \[
+        \lambda = \frac{1}{t_{kedatangan}}
+        \]
+
+        <p><i>Substitusi:</i></p>
+        \[
+        \lambda = \frac{1}{ {{ arrival_time }} }
+        \]
+
+        <p class="result">
+        Hasil:
+        \[
+        \lambda = {{ lamda }} \text{ pelanggan/menit}
+        \]
+        </p>
+    </div>
+</div>
+
+<div class="section">
+    <h3>2. Laju Pelayanan per Pelayan (μ)</h3>
+    <div class="box">
+        <p><i>Rumus:</i></p>
+        \[
+        \mu = \frac{1}{t_{pelayanan}}
+        \]
+
+        <p><i>Substitusi:</i></p>
+        \[
+        \mu = \frac{1}{ {{ service_time }} }
+        \]
+
+        <p class="result">
+        Hasil:
+        \[
+        \mu = {{ mu }} \text{ pelanggan/menit}
+        \]
+        </p>
+    </div>
+</div>
+
+<div class="section">
+    <h3>3. Pemanfaatan Pelayan (ρ)</h3>
+    <div class="box">
+        <p><i>Rumus:</i></p>
+        \[
+        \rho = \frac{\lambda}{2\mu}
+        \]
+
+        <p><i>Substitusi:</i></p>
+        \[
+        \rho = \frac{ {{ lamda }} }{2 \times {{ mu }}}
+        \]
+
+        <p class="result">
+        Hasil:
+        \[
+        \rho = {{ rho }}
+        \]
+        </p>
+    </div>
+</div>
+
+<div class="section">
+    <h3>4. Waktu Rata-rata dalam Sistem (W)</h3>
+    <div class="box">
+        <p><i>Rumus:</i></p>
+        \[
+        W = \frac{1}{\mu - \lambda/2}
+        \]
+
+        <p><i>Substitusi:</i></p>
+        \[
+        W = \frac{1}{ {{ mu }} - \frac{{ lamda }}{2} }
+        \]
+
+        <p class="result">
+        Hasil:
+        \[
+        W = {{ W }} \text{ menit}
+        \]
+        </p>
+    </div>
+</div>
+
+<div class="section">
+    <h3>5. Waktu Rata-rata Tunggu dalam Antrian (W<sub>q</sub>)</h3>
+    <div class="box">
+        <p><i>Rumus:</i></p>
+        \[
+        W_q = \frac{\lambda^2}{2\mu(\mu - \lambda/2)}
+        \]
+
+        <p><i>Substitusi:</i></p>
+        \[
+        W_q = \frac{ {{ lamda }}^2 }{2 \times {{ mu }} \times ({{ mu }} - \lambda/2)}
+        \]
+
+        <p class="result">
+        Hasil:
+        \[
+        W_q = {{ Wq }} \text{ menit}
+        \]
+        </p>
+    </div>
+</div>
+
+<hr>
+
+<div class="section">
+    <h3>Kesimpulan</h3>
+    <div class="box">
+        <p>
+        Nilai pemanfaatan pelayan \( \rho &lt; 1 \) menunjukkan bahwa sistem antrian M/M/2
+        berada dalam kondisi stabil.  
+        Hasil perhitungan pada aplikasi web sesuai dengan perhitungan manual
+        berdasarkan rumus teori antrian.
+        </p>
+    </div>
+</div>
+
+<br>
+<a href="/">← Kembali ke Halaman Input</a>
+
+</body>
+</html>
